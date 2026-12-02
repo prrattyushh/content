@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Who Dares Wins — Cool & Chill Content Roster</title>
+<style>
+  :root {
+    --bg: #0e110f;
+    --bg-elev: #161a17;
+    --bg-card: #1b201d;
+    --bg-card-hover: #212824;
+    --border: #2a322d;
+    --border-strong: #3b463f;
+    --text: #eceee9;
+    --text-muted: #9ca69f;
+    --text-dim: #6e7871;
+    --accent: #c8a97e;
+    --accent-soft: rgba(200, 169, 126, 0.14);
+    --green: #6ea883;
+    --green-soft: rgba(110, 168, 131, 0.15);
+    --blue: #7aa2b8;
+    --blue-soft: rgba(122, 162, 184, 0.15);
+    --amber: #d49a5a;
+    --amber-soft: rgba(212, 154, 90, 0.15);
+    --rose: #bf7a7a;
+    --rose-soft: rgba(191, 122, 122, 0.15);
+    --purple: #9d8ec4;
+    --purple-soft: rgba(157, 142, 196, 0.15);
+    --teal: #6db3ad;
+    --teal-soft: rgba(109, 179, 173, 0.13);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 64px;
+  }
+
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 28px 20px;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .header-sub {
+    color: var(--text-muted);
+    font-size: 14px;
+    max-width: 670px;
+    margin-top: 6px;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-decoration: none;
+  }
+
+  .btn:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #121512;
+    border-color: var(--accent);
+  }
+
+  .btn-primary:hover {
+    background: #d7bc95;
+    border-color: #d7bc95;
+  }
+
+  /* Stats strip */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 4px;
+    color: var(--text);
+  }
+
+  .stat-note {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+    overflow-x: auto;
+  }
+
+  .tab-btn {
+    padding: 11px 16px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+
+  .tab-btn:hover {
+    color: var(--text);
+  }
+
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  /* Picker spotlight */
+  .spotlight {
+    display: none;
+    background: linear-gradient(135deg, rgba(200, 169, 126, 0.14), rgba(27, 32, 29, 0.97));
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 22px;
+    position: relative;
+  }
+
+  .spotlight.visible {
+    display: block;
+  }
+
+  .spotlight-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 12px;
+  }
+
+  .spotlight-badge {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .spotlight-close {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  /* Filters */
+  .filters-panel {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+
+  .filter-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .filter-group select,
+  .filter-group input {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+  }
+
+  .filter-group select:focus,
+  .filter-group input:focus {
+    border-color: var(--accent);
+  }
+
+  .results-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .reset-link {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  /* Idea Grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(370px, 1fr));
+    gap: 16px;
+  }
+
+  @media (max-width: 440px) {
+    .cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .idea-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.15s ease;
+  }
+
+  .idea-card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .idea-card.status-upnext {
+    border-color: var(--accent);
+  }
+
+  .idea-card.status-filmed {
+    border-color: var(--blue);
+  }
+
+  .idea-card.status-published {
+    border-color: var(--green);
+    opacity: 0.86;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
+
+  .pill-skill { background: var(--amber-soft); color: var(--amber); }
+  .pill-mountain { background: var(--green-soft); color: var(--green); }
+  .pill-gym { background: var(--rose-soft); color: var(--rose); }
+  .pill-fuel { background: var(--blue-soft); color: var(--blue); }
+  .pill-life { background: var(--purple-soft); color: var(--purple); }
+  .pill-neutral { background: rgba(255,255,255,0.06); color: var(--text-muted); }
+
+  .status-btn {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elev);
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .status-btn.upnext {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .status-btn.filmed {
+    background: var(--blue-soft);
+    color: var(--blue);
+    border-color: var(--blue);
+  }
+
+  .status-btn.published {
+    background: var(--green-soft);
+    color: var(--green);
+    border-color: var(--green);
+  }
+
+  .card-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.35;
+  }
+
+  .hook-box {
+    background: rgba(200, 169, 126, 0.08);
+    border-left: 3px solid var(--accent);
+    padding: 10px 12px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+  }
+
+  .hook-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  .vibe-box {
+    background: var(--teal-soft);
+    border: 1px solid rgba(109, 179, 173, 0.28);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: var(--text);
+  }
+
+  .vibe-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--teal);
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  .detail-block {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .detail-block strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .shots-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .shots-list li {
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .shots-list li::before {
+    content: "•";
+    position: absolute;
+    left: 2px;
+    color: var(--accent);
+  }
+
+  .meta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 2px;
+  }
+
+  .mini-tag {
+    font-size: 11px;
+    color: var(--text-dim);
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+
+  .inspo-box {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .inspo-title {
+    font-size: 12px;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .inspo-why {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .inspo-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+
+  .link-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    color: var(--accent);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .link-chip:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  /* Cool & Chill Engine Tab */
+  .vibe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 18px;
+  }
+
+  .vibe-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+
+  .vibe-panel h3 {
+    font-size: 16px;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .vibe-panel p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .check-item.checked {
+    border-color: var(--green);
+    background: rgba(110, 168, 131, 0.08);
+  }
+
+  .check-item input {
+    margin-top: 3px;
+    accent-color: var(--green);
+    cursor: pointer;
+  }
+
+  .check-text {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .check-text strong {
+    color: var(--text);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .score-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .slider-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-top: 6px;
+  }
+
+  .slider-table td {
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .slider-table td:first-child {
+    color: var(--text);
+    font-weight: 600;
+    width: 38%;
+  }
+
+  .slider-val {
+    color: var(--accent) !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 700;
+  }
+
+  .compare-row {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 13px;
+    margin-bottom: 9px;
+    font-size: 12.5px;
+  }
+
+  .bad-line {
+    color: var(--rose);
+    margin-bottom: 5px;
+  }
+
+  .good-line {
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  /* Vault Tab */
+  .vault-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 16px;
+  }
+
+  .vault-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .vault-creator {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .vault-url {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    color: var(--text-dim);
+    background: var(--bg-elev);
+    padding: 6px 8px;
+    border-radius: 6px;
+    word-break: break-all;
+  }
+
+  /* Playbook Tab */
+  .playbook-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 18px;
+  }
+
+  .playbook-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+
+  .playbook-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: var(--accent);
+  }
+
+  .playbook-card p,
+  .playbook-card li {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .playbook-card ul {
+    padding-left: 18px;
+  }
+
+  .slot-row {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 13px;
+    margin-bottom: 9px;
+  }
+
+  .slot-row strong {
+    color: var(--text);
+    display: block;
+    font-size: 13.5px;
+  }
+
+  .slot-row span {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--accent);
+    color: #121512;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: all 0.2s ease;
+    z-index: 999;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <div>
+      <div class="eyebrow">Who Dares Wins · Cool &amp; Chill Content OS</div>
+      <h1>Master Content Roster, Vibe Engine &amp; Inspiration Vault</h1>
+      <p class="header-sub">
+        32 plug-and-play blueprints engineered so every video feels <strong>unhurried, magnetic, and effortlessly cool</strong>—the kind of quiet mountain ritual people watch once and immediately want to live themselves.
+      </p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" id="pickRandomBtn">🎲 Mind is Blank — Pick Next Shoot</button>
+      <button class="btn" id="openVibeCheckBtn">✨ Pre-Export "Cool &amp; Chill" Check</button>
+      <button class="btn" id="filterUpNextBtn">📌 View "Up Next" Queue</button>
+    </div>
+  </header>
+
+  <section class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-label">Total Shoot Blueprints</div>
+      <div class="stat-value" id="statTotal">32</div>
+      <div class="stat-note">Each has a built-in Cool &amp; Chill Cue</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Queued "Up Next"</div>
+      <div class="stat-value" id="statUpNext">0</div>
+      <div class="stat-note">Click any card's button to queue</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Filmed / In Edit</div>
+      <div class="stat-value" id="statFilmed">0</div>
+      <div class="stat-note">Run the 6-Point Vibe Check before export</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Published</div>
+      <div class="stat-value" id="statPublished">0</div>
+      <div class="stat-note">Cross-posted: IG + YT Shorts + FB</div>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="roster">1. Plug-and-Play Roster (32 Ideas)</button>
+    <button class="tab-btn" data-tab="vibe">2. The "Cool &amp; Chill" Vibe Engine ✨</button>
+    <button class="tab-btn" data-tab="vault">3. Inspiration Vault (17 Viral References)</button>
+    <button class="tab-btn" data-tab="formula">4. Weekly Formula &amp; Brand Rules</button>
+  </nav>
+
+  <!-- TAB 1: ROSTER -->
+  <section class="tab-panel active" id="tab-roster">
+    <div class="spotlight" id="spotlightBox">
+      <div class="spotlight-header">
+        <span class="spotlight-badge">⚡ Recommended Next Shoot (Matches Your Current Filters)</span>
+        <div style="display:flex; gap:8px;">
+          <button class="spotlight-close" id="rerollBtn">Spin Another</button>
+          <button class="spotlight-close" id="closeSpotlightBtn">Close</button>
+        </div>
+      </div>
+      <div id="spotlightContent"></div>
+    </div>
+
+    <div class="filters-panel">
+      <div class="filter-group">
+        <label for="fPillar">Content Lane</label>
+        <select id="fPillar">
+          <option value="all">All 5 Lanes (70/30 System)</option>
+          <option value="Skill Project">01 · The Skill Project (Rings / Calisthenics)</option>
+          <option value="Mountain & Conditioning">02 · Mountain Runs &amp; Boxing</option>
+          <option value="Athletic Body">03 · Athletic Body (Gym Strength)</option>
+          <option value="Fuel & Recovery">04 · Fuel (120g Veg Protein)</option>
+          <option value="The Life Around It">05 · The Life Around It (Subtle Style)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="fLocation">Where Are You Right Now?</label>
+        <select id="fLocation">
+          <option value="all">Anywhere / All Setups</option>
+          <option value="Home / Rings">At Home (Rings / Pull-Up Bar)</option>
+          <option value="Mountain Trail">Outdoors / Mountain Morning</option>
+          <option value="Gym">At the Gym</option>
+          <option value="Boxing">Boxing Setup (Home / Gym / Outdoors)</option>
+          <option value="Kitchen">Kitchen / Meal Prep</option>
+          <option value="Town / Room">Room / Mountain Town / Evening</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="fMood">Sonic / Chill Mood</label>
+        <select id="fMood">
+          <option value="all">All Chill Moods</option>
+          <option value="Dusty Groove">Dusty Jazz-Hop / Lo-Fi Groove</option>
+          <option value="Vintage Guitar">Warm Indie / Surf Guitar</option>
+          <option value="Misty Ambient">Quiet Dawn / Misty Ambient</option>
+          <option value="Raw Foley">Pure Raw Sounds (No/Minimal Music)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="fEffort">Energy / Shoot Effort</label>
+        <select id="fEffort">
+          <option value="all">Any Effort Level</option>
+          <option value="Quick Fill-In (20m)">Quick Fill-In (15–25 min)</option>
+          <option value="Workout Add-On (35m)">Normal Workout Add-On (35 min)</option>
+          <option value="Anchor Story (60m)">Anchor Story Episode (45–60 min)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="fBrand">Silent Brand Audition Lane</label>
+        <select id="fBrand">
+          <option value="all">All Brand Categories</option>
+          <option value="Apparel & Outerwear">Men's Apparel &amp; Outerwear</option>
+          <option value="Nutrition & Protein">Nutrition, Protein &amp; Food D2C</option>
+          <option value="Footwear & Activewear">Footwear &amp; Activewear</option>
+          <option value="Grooming & Skincare">Men's Grooming, Sunscreen &amp; Scent</option>
+          <option value="Watches & Tech">Watches, Earbuds &amp; Everyday Carry</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="fSearch">Keyword Search</label>
+        <input type="text" id="fSearch" placeholder="e.g. coffee, jacket, paneer, fog..." />
+      </div>
+    </div>
+
+    <div class="results-meta">
+      <span id="resultsCount">Showing 32 ideas</span>
+      <button class="reset-link" id="resetFiltersBtn">Reset all filters</button>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+  </section>
+
+  <!-- TAB 2: COOL & CHILL VIBE ENGINE -->
+  <section class="tab-panel" id="tab-vibe">
+    <div class="vibe-grid">
+      <!-- Interactive 6-point checklist -->
+      <div class="vibe-panel">
+        <h3>1. Pre-Export "Cool &amp; Chill" 6-Point Check</h3>
+        <p>Run every finished edit through these 6 boxes before posting. If a video hits 5/6 or 6/6, it will feel magnetic instead of try-hard.</p>
+
+        <label class="check-item">
+          <input type="checkbox" class="vibe-chk" />
+          <span class="check-text">
+            <strong>0.85x "11 PM Voiceover" (Zero YouTuber Pitch)</strong>
+            Spoken softly after exhaling, as if talking to one friend late at night—no raised pitch, no lecturing, 30% fewer words.
+          </span>
+        </label>
+
+        <label class="check-item">
+          <input type="checkbox" class="vibe-chk" />
+          <span class="check-text">
+            <strong>Unbothered Effort on Hard Reps</strong>
+            Hard physical work paired with a calm face. Miss a ring transition? Drop down, chalk up, half-smirk, try again—zero theatrical frustration.
+          </span>
+        </label>
+
+        <label class="check-item">
+          <input type="checkbox" class="vibe-chk" />
+          <span class="check-text">
+            <strong>The 2-Second Linger (Enter Late, Stay Extra)</strong>
+            Never let the viewer see you rushing toward the tripod. Stay in the frame for 2 quiet seconds after finishing a rep or pouring coffee.
+          </span>
+        </label>
+
+        <label class="check-item">
+          <input type="checkbox" class="vibe-chk" />
+          <span class="check-text">
+            <strong>One "Enviable Ritual" Detail Included</strong>
+            People want to copy workouts that feel like a private pleasure—steaming coffee mug on a stone ledge, morning sun on pines, sizzling pan.
+          </span>
+        </label>
+
+        <label class="check-item">
+          <input type="checkbox" class="vibe-chk" />
+          <span class="check-text">
+            <strong>Anti-Cringe Edit Hygiene</strong>
+            Zero bouncy neon CapCut captions, zero whip/shake transitions, zero overused "grindset phonk" or dramatic motivational speeches.
+          </span>
+        </label>
+
+        <label class="check-item">
+          <input type="checkbox" class="vibe-chk" />
+          <span class="check-text">
+            <strong>Crisp Foley Up Front + Groove Tucked at -18 dB</strong>
+            Ring straps, footsteps, jacket zips, and breath sit crisp at the front; warm music sits tucked underneath so the room/mountain feels real.
+          </span>
+        </label>
+
+        <div class="score-banner">
+          <span id="vibeScoreText">Vibe Readiness: 0 / 6 checked</span>
+          <button class="reset-link" id="resetVibeChk" type="button">Reset check</button>
+        </div>
+      </div>
+
+      <!-- Camera & 35mm Grade Recipe + Sound Palette -->
+      <div class="vibe-panel">
+        <h3>2. Infinix Note 50 "35mm Chill Film" Grade Recipe</h3>
+        <p>Harsh digital phone sharpness kills chill vibes. Lock exposure slightly dark while shooting, then apply these exact subtle adjustments in CapCut / VN:</p>
+        <table class="slider-table">
+          <tr><td>In-Camera AE/AF Lock</td><td class="slider-val">-0.3 to -0.5 EV</td><td>Keeps mountain skies moody, never blown out</td></tr>
+          <tr><td>Exposure / Brightness</td><td class="slider-val">-4</td><td>Adds calm weight to shadows</td></tr>
+          <tr><td>Contrast</td><td class="slider-val">+6</td><td>Separates silhouette from mist/walls</td></tr>
+          <tr><td>Highlights</td><td class="slider-val">-16</td><td>Softens harsh midday or window glare</td></tr>
+          <tr><td>Shadows</td><td class="slider-val">+8</td><td>Keeps dark jackets &amp; hair textured</td></tr>
+          <tr><td>Saturation</td><td class="slider-val">-8</td><td>Removes cheap neon digital greens</td></tr>
+          <tr><td>Temp (Warmth)</td><td class="slider-val">+4</td><td>Subtle golden film warmth</td></tr>
+          <tr><td>Sharpen</td><td class="slider-val">0 (Never add!)</td><td>Extra sharpening screams smartphone</td></tr>
+          <tr><td>Film Grain / Vignette</td><td class="slider-val">Grain +6 · Vig +7</td><td>Gives soft analog cohesion</td></tr>
+        </table>
+
+        <h3 style="margin-top:20px;">3. Music Taste Cheat-Sheet (60% of Coolness)</h3>
+        <p>Never search "workout motivation music." Search these exact terms in YouTube Audio Library / IG / Epidemic so your account has instant taste:</p>
+        <table class="slider-table">
+          <tr><td>Dusty Groove</td><td class="slider-val">82–92 BPM</td><td><em>"boom bap instrumental", "jazz hop drum loop", "Nujabes type", "Rhodes chords"</em> (Best for Rings, Kitchen, Gym)</td></tr>
+          <tr><td>Vintage Guitar</td><td class="slider-val">90–105 BPM</td><td><em>"psychedelic soul guitar", "reverb surf guitar instrumental", "Khruangbin style", "indie bass groove"</em> (Best for Town, Style, Sunlit Runs)</td></tr>
+          <tr><td>Misty Ambient</td><td class="slider-val">65–80 BPM</td><td><em>"warm analog synth pad", "minimal felt piano", "ambient tape loop"</em> (Best for 5:30 AM Fog Runs, Evening Recovery)</td></tr>
+        </table>
+      </div>
+
+      <!-- Script Translator -->
+      <div class="vibe-panel">
+        <h3>4. "Try-Hard vs. Effortlessly Chill" Script Translator</h3>
+        <p>The fastest way to make viewers think <em>"I want to live like that"</em> is to never beg them to be impressed. Cut hype words; state observations plainly:</p>
+
+        <div class="compare-row">
+          <div class="bad-line">✗ Try-Hard: "While everyone is sleeping at 5 AM, I'm out here grinding in the freezing mountains because discipline equals freedom!"</div>
+          <div class="good-line">✓ Chill &amp; Cool: "5:40 AM. Roads are completely empty before seven. Best hour of the day."</div>
+        </div>
+
+        <div class="compare-row">
+          <div class="bad-line">✗ Try-Hard: "Today I'm going to teach you guys how I hit 120g protein on a vegetarian diet to build muscle!"</div>
+          <div class="good-line">✓ Chill &amp; Cool: "Twelve minutes after rings. Forty grams of protein, one pan, zero overthinking."</div>
+        </div>
+
+        <div class="compare-row">
+          <div class="bad-line">✗ Try-Hard: "I failed my ring muscle-up again! It's so frustrating, but I will never give up!"</div>
+          <div class="good-line">✓ Chill &amp; Cool: "Got stuck at the exact same spot as Tuesday. Wrists aren't ready yet. We'll try again Thursday."</div>
+        </div>
+
+        <div class="compare-row">
+          <div class="bad-line">✗ Try-Hard: "Here's what I'm wearing today for a rugged mountain look!"</div>
+          <div class="good-line">✓ Chill &amp; Cool: <em>[Say nothing about clothes—walk into frame, toss your heavy overshirt onto the railing, chalk your hands, and pull.]</em></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: INSPIRATION VAULT -->
+  <section class="tab-panel" id="tab-vault">
+    <p style="color:var(--text-muted); font-size:14px; margin-bottom:18px;">
+      Study these 17 high-performing references specifically for <strong>how they create a cool, unbothered mood</strong>—notice the slow breathing room, low music mix, chest-high static framing, and zero desperation for attention. Use <strong>Copy URL</strong> anytime if preview popups are blocked.
+    </p>
+    <div class="vault-grid" id="vaultGrid"></div>
+  </section>
+
+  <!-- TAB 4: WEEKLY FORMULA -->
+  <section class="tab-panel" id="tab-formula">
+    <div class="playbook-grid">
+      <div class="playbook-card">
+        <h3>The 3-Slot Weekly Engine (Month 1)</h3>
+        <p>Never post 3 heavy progression episodes in one week. Mix intensity with chill breathability:</p>
+        <div class="slot-row">
+          <strong>Slot 1 (Tue) · The Cool Skill Anchor</strong>
+          <span>Pick from <em>01 Skill Project</em> (Ring Muscle-Up / HSPU). Hard skill attempted with calm composure + dry 0.85x voiceover.</span>
+        </div>
+        <div class="slot-row">
+          <strong>Slot 2 (Thu) · The Mountain Atmosphere</strong>
+          <span>Pick from <em>02 Mountain &amp; Conditioning</em> or <em>03 Athletic Body</em>. Misty trail run, terrace shadowboxing, or calm heavy pull session.</span>
+        </div>
+        <div class="slot-row">
+          <strong>Slot 3 (Sun) · The Enviable Ritual (Brand Magnet)</strong>
+          <span>Alternate between <em>04 Fuel (120g Veg Protein)</em> and <em>05 The Life Around It</em>. Sizzling post-workout food, coffee walks, rugged outerwear.</span>
+        </div>
+      </div>
+
+      <div class="playbook-card">
+        <h3>Emergency "Zero-Idea / Tired Day" Swaps</h3>
+        <p>Actually, tired or rainy days produce the <strong>chillest</strong> videos if you lean into the mood instead of forcing hype:</p>
+        <ul>
+          <li><strong>Raining / Foggy Outside:</strong> Shoot <em>M-06 (Running in Mountain Fog)</em> or <em>F-02 (12-Min Sizzling Paneer by an Open Rainy Window)</em>.</li>
+          <li><strong>Sore / Rest Day:</strong> Shoot <em>L-02 (Walking Into Town for Black Coffee in Boots &amp; Jacket)</em> or <em>S-07 (Casual Rest-Day 2-Min Dead-Hang in Denim)</em>.</li>
+          <li><strong>25 Minutes Total Available:</strong> Shoot <em>M-03 (3 Cold-Air Shadowboxing Rounds)</em>—one wide angle, raw breath + dusty drum loop, done.</li>
+        </ul>
+      </div>
+
+      <div class="playbook-card">
+        <h3>Subtle Brand-Deal Rules (₹1L/mo Path)</h3>
+        <p>Why "cool &amp; chill" actually makes you <em>more</em> money with D2C brands:</p>
+        <ul>
+          <li><strong>Aspiration Sells Apparel:</strong> Brands pay premium rates when commenters naturally ask <em>"bro where is that overshirt/watch/shoe from?"</em> because they want your vibe.</li>
+          <li><strong>1.5s Silent Audition:</strong> Slip a 1.5-second close-up of sunscreen by the morning window, lacing shoes, or scooping protein into the rhythm of the edit—never break the chill tone to pitch.</li>
+          <li><strong>Wishlink Click Proof:</strong> Let auto-DM links capture organic outfit curiosity, then send click screenshots to D2C brand managers to skip unpaid barter and command ₹15k–₹30k cash per Reel.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast">Link copied to clipboard</div>
+
+<script>
+const VAULT = [
+  {
+    id: "v1",
+    creator: "Mike Boyd",
+    title: "I Can't Do Muscle Ups Anymore",
+    lane: "01 · Dry Unbothered Skill Progression",
+    url: "https://www.youtube.com/watch?v=ZH2uEhLxNT4",
+    steal: "Watch how relaxed he stays when failing reps—dry Scottish wit, timestamped attempts, zero fake hype. Exact emotional template for your Ring Ep. 1."
+  },
+  {
+    id: "v2",
+    creator: "Gawx",
+    title: "ROUTINE, a film by Gawx",
+    lane: "05 · Peak 'Effortlessly Cool' Framing & Sound",
+    url: "https://www.youtube.com/watch?v=GoTa5ETmQYw",
+    steal: "The #1 blueprint for making mundane moments (pouring coffee, pulling on a jacket, walking down stairs) look ridiculously cool via static chest-high framing + crisp foley + laid-back groove."
+  },
+  {
+    id: "v16",
+    creator: "Gawx 2 Mountain Style",
+    title: "Cinematic Reality: Mountains in the Style of Gawx 2",
+    lane: "02 & 05 · Chill Mountain Static Frames",
+    url: "https://www.youtube.com/watch?v=jVRTH-Hxj18",
+    steal: "Shows how exact Gawx-style unhurried static tripod shots + warm muted colors translate directly to mountain roads and trails."
+  },
+  {
+    id: "v3",
+    creator: "Daniel Simmons",
+    title: "this was never supposed to happen to me (Run + Lift + Subtle Style)",
+    lane: "02 & 05 · Chill Hybrid Athlete Aesthetic",
+    url: "https://www.youtube.com/watch?v=CZuawLGuSAY",
+    steal: "Notice the calm voiceover speed, muted earth/charcoal colour palette, and how running + coffee + knitwear/jackets make training look like an enviable lifestyle."
+  },
+  {
+    id: "v17",
+    creator: "Beau Miles",
+    title: "Run The Line (Outdoor Dry Storytelling)",
+    lane: "02 · Quirky, Grounded Outdoor Cool",
+    url: "https://www.youtube.com/watch?v=JX7BvJyfzRQ",
+    steal: "Ultimate anti-influencer outdoor energy—rugged clothes, wry humour, completely comfortable in his own skin."
+  },
+  {
+    id: "v4",
+    creator: "Saket Gokhale",
+    title: "Day In The Life & Training With Saket Gokhale",
+    lane: "03 & 04 · Calm Indian Creator Benchmark",
+    url: "https://www.youtube.com/watch?v=rX9JsdEOlbo",
+    steal: "Proves you don't need loud energy to win in India—soft-spoken honesty + aesthetic gym lighting + simple Indian macro meals."
+  },
+  {
+    id: "v5",
+    creator: "Al Kavadlo (Short)",
+    title: "Learn the Rings Muscle-up in 5 Simple Steps (#Shorts)",
+    lane: "01 · Clean Outdoor Ring Framing",
+    url: "https://www.youtube.com/shorts/Yem2U6RBwCg",
+    steal: "Relaxed outdoor presence on wooden rings—head-to-toe vertical framing makes difficult calisthenics look effortless and clear."
+  },
+  {
+    id: "v6",
+    creator: "Strict Ring Progression (Short)",
+    title: "Strict Ring Muscle-Up Progression — Toe Assisted Transition",
+    lane: "01 · Episode 2 Drill Clarity",
+    url: "https://www.youtube.com/shorts/cniNfMt26pE",
+    steal: "Clean close-up false-grip and slow transition mechanics without cluttered text overlays."
+  },
+  {
+    id: "v7",
+    creator: "FitnessFAQs",
+    title: "Get STRONGER Muscle Ups (Home Workout)",
+    lane: "01 & 03 · Controlled Tempo & Shadow Lighting",
+    url: "https://www.youtube.com/watch?v=R3sWAOHYHcw",
+    steal: "Zero rush between reps—slow, deliberate body control under directional lighting always reads as cool."
+  },
+  {
+    id: "v8",
+    creator: "Kilian Jornet / NNormal",
+    title: "Training by Feel — Philosophy of the World's Best Mountain Runner",
+    lane: "02 · Quiet Mountain Solitude",
+    url: "https://www.youtube.com/watch?v=6IigNhZ8RYI",
+    steal: "Tiny runner silhouette on huge mountain ridges + soft, thoughtful voiceover that makes viewers itch to lace up and go outside."
+  },
+  {
+    id: "v9",
+    creator: "Salomon TV",
+    title: "Run the Wild — The Spirit of Trail Running",
+    lane: "02 · Misty Trail Texture",
+    url: "https://www.youtube.com/watch?v=--o62Q45bGM",
+    steal: "Alternating wide misty pine ridges with tight 60fps dirt/gravel footstrikes and rhythmic breathing."
+  },
+  {
+    id: "v10",
+    creator: "Nick Bare (Short)",
+    title: "Go One More — Morning Run Story Short",
+    lane: "02 · Conversational Run Storytelling",
+    url: "https://www.youtube.com/watch?v=5U4yEU_oP8Y",
+    steal: "Simple, grounded narrative hook ('what I planned when I stepped out vs. how the run felt halfway up')."
+  },
+  {
+    id: "v11",
+    creator: "Johnny V / Team Hayabusa (Short)",
+    title: "3 Heavy Bag Footwork Drills (#Shorts)",
+    lane: "02 · Smooth Boxing Flow",
+    url: "https://www.youtube.com/shorts/qVl5nYjYoNY",
+    steal: "Relaxed shoulders, smooth pivots, and crisp leather glove snaps carrying the entire rhythm."
+  },
+  {
+    id: "v12",
+    creator: "Technical Boxing Short",
+    title: "Technical Heavy Bag Boxing — Precision, Footwork & Timing",
+    lane: "02 · Composed Boxing Vibe",
+    url: "https://www.youtube.com/shorts/YIeHMcvrMD0",
+    steal: "'No wild power—just clean rhythm and control.' Relaxed composure on the bag looks 10x cooler than swinging wildly."
+  },
+  {
+    id: "v13",
+    creator: "High-Protein Veg Short",
+    title: "The Ultimate High-Protein Chilli Paneer Recipe (#Shorts)",
+    lane: "04 · Crisp Cooking Rhythm",
+    url: "https://www.youtube.com/shorts/yyfFfwkUSJI",
+    steal: "Tight 0.8s match cuts synced to pan sizzle and knife taps—makes vegetarian high-protein food look genuinely craveable."
+  },
+  {
+    id: "v14",
+    creator: "Indian Veg Muscle Building",
+    title: "How I Eat 190g Protein on a Veg Diet (Indian-Style)",
+    lane: "04 · Practical Indian Veg Fuel",
+    url: "https://www.youtube.com/watch?v=mmRMC_qSVgY",
+    steal: "Grounded, repeatable Indian vegetarian staples structured calmly across a real training day."
+  },
+  {
+    id: "v15",
+    creator: "Tim Dessaint (Short)",
+    title: "3 Outfit Proportions Breakdown (#Shorts)",
+    lane: "05 · Chest-High Tripod Proportions",
+    url: "https://www.youtube.com/shorts/_HJT3J4m-Ys",
+    steal: "Study strictly how chest-level 1x framing + relaxed trouser/jacket proportions create a clean silhouette—then wear those proportions into mountain life."
+  }
+];
+
+const IDEAS = [
+  // LANE 01: THE SKILL PROJECT (8)
+  {
+    id: "S-01",
+    pillar: "Skill Project",
+    pillarClass: "pill-skill",
+    mood: "Dusty Groove",
+    title: "Relearning the Ring Muscle-Up — Day 1 Reality Check",
+    location: "Home / Rings",
+    effort: "Anchor Story (60m)",
+    brand: "Apparel & Outerwear",
+    skill: "Composition & 2-Second Linger",
+    hook: "0–2.5s: Stall right at the ring transition, drop down cleanly, half-smirk. VO (0.85x pace): 'I used to have a ring muscle-up. Turns out, you don't keep what you stop training.'",
+    vibeCue: "85 BPM dusty jazz-hop drum loop at -18dB + a steaming steel mug of black coffee sitting on the ledge between ring attempts so the session feels like a chill morning ritual.",
+    shots: [
+      "Wide chest-high shot (2K/30, -0.4 EV): Walk in unhurried, peel off rugged overshirt, drape it over railing, sip coffee.",
+      "Medium 45° angle (1080p/60): Strict pull height test, deep ring dips, and honest transition fail—stay calm in frame 2s after dropping.",
+      "Close-up: Chalk dust catching morning light + wide misty hill breather at the end."
+    ],
+    styleCue: "Outer-Layer Peel at 0:03 — textured overshirt/canvas jacket tossed aside over fitted dark tee.",
+    inspoId: "v1"
+  },
+  {
+    id: "S-02",
+    pillar: "Skill Project",
+    pillarClass: "pill-skill",
+    mood: "Raw Foley",
+    title: "The Grip That Makes Wooden Rings Feel Possible (Ep. 2)",
+    location: "Home / Rings",
+    effort: "Workout Add-On (35m)",
+    brand: "Watches & Tech",
+    skill: "Close-Ups & Tactile Audio",
+    hook: "0–2.5s: Tight macro shot of chalked knuckles locking slowly over wooden rings. VO: 'Everyone thinks this move is pure pulling power. Mostly, it's learning to tolerate an awkward wrist angle.'",
+    vibeCue: "Zero music for the first 8 seconds—just wood creak, chalk clap, and slow nasal breathing before a warm Rhodes loop fades in.",
+    shots: [
+      "Unstrap everyday watch and set it calmly on stone/wood ledge (1.5s tactile shot).",
+      "Side-by-side grip shot + timed false-grip hang while forearms shake—keep face totally unbothered.",
+      "Slow, controlled toe-assisted transitions keeping rings grazing the ribs."
+    ],
+    styleCue: "Watch unclasping ritual on wooden surface + clean monochrome training kit.",
+    inspoId: "v6"
+  },
+  {
+    id: "S-03",
+    pillar: "Skill Project",
+    pillarClass: "pill-skill",
+    mood: "Dusty Groove",
+    title: "Got Above the Rings Today. Still Doesn't Count. (Ep. 3)",
+    location: "Home / Rings",
+    effort: "Anchor Story (60m)",
+    brand: "Footwear & Activewear",
+    skill: "Dry Voiceover & Self-Standards",
+    hook: "0–2.5s: Catching a slightly scrappy muscle-up above the rings, pausing at lockout. VO: 'Technically, that's over the rings. Still a little too ugly to count.'",
+    vibeCue: "Having quiet high standards without celebrating an ugly rep is peak cool. Pair slow-mo replay with a laid-back bassline.",
+    shots: [
+      "Real-time scrappy rep -> 60fps replay pointing out the slight kip in one dry sentence.",
+      "3 ultra-slow 5-second negative transitions back down under total control.",
+      "Sit back on a bench/step catching afternoon sun, lacing shoes—unhurried close."
+    ],
+    styleCue: "Full-body wide frame showing clean fitted dark tee, shorts proportion, and minimalist trainers.",
+    inspoId: "v5"
+  },
+  {
+    id: "S-04",
+    pillar: "Skill Project",
+    pillarClass: "pill-skill",
+    mood: "Vintage Guitar",
+    title: "Four Seconds of Quiet Control — Strict Ring Muscle-Up Back",
+    location: "Home / Rings",
+    effort: "Anchor Story (60m)",
+    brand: "Apparel & Outerwear",
+    skill: "Payoff Silence & Pacing",
+    hook: "0–2.5s: Three 0.6s flashes of earlier misses cutting into dead silence as you grip the rings. VO: 'Three weeks of sore wrists. Let's see if it's clean.'",
+    vibeCue: "Drop the music completely during the actual strict muscle-up so we hear the ring straps tighten and your exhale at lockout—then drop warm Khruangbin-style guitar right as you land.",
+    shots: [
+      "3 quick flashback cuts -> uncut wide frame: dead hang, smooth pull, silent transition, locked dip.",
+      "No fist-pumping or yelling—just land softly, nod once, wipe chalk off hands.",
+      "Overlap tease: kick calmly into one wall handstand push-up rep before pulling jacket back on."
+    ],
+    styleCue: "Pulling a textured knit/jacket back over shoulders as evening mountain light cools.",
+    inspoId: "v1"
+  },
+  {
+    id: "S-05",
+    pillar: "Skill Project",
+    pillarClass: "pill-skill",
+    mood: "Vintage Guitar",
+    title: "Five Quiet Minutes Upside Down Before Breakfast",
+    location: "Home / Rings",
+    effort: "Quick Fill-In (20m)",
+    brand: "Footwear & Activewear",
+    skill: "Sunlit Silhouette Framing",
+    hook: "0–2.5s: Barefoot/socked kick-up into a still freestanding handstand in angled morning sun. VO: 'Five minutes before coffee just to make sure I still own this one.'",
+    vibeCue: "Warm acoustic/indie guitar + kettle whistling faintly from the kitchen—makes calisthenics look like brushing your teeth, effortless daily maintenance.",
+    shots: [
+      "Wide side-profile silhouette holding steady while morning light cuts across the floor/terrace.",
+      "Tight floor-level shot of fingers subtly rebalancing.",
+      "Step down smoothly, pick up hot mug, look out at the hills."
+    ],
+    styleCue: "Relaxed joggers + heavyweight boxy tee, sleeves pushed up.",
+    inspoId: "v2"
+  },
+  {
+    id: "S-06",
+    pillar: "Skill Project",
+    pillarClass: "pill-skill",
+    mood: "Dusty Groove",
+    title: "Handstand Push-Ups — Testing Where Gravity Wins",
+    location: "Home / Rings",
+    effort: "Anchor Story (60m)",
+    brand: "Apparel & Outerwear",
+    skill: "Vertical Frame Geometry",
+    hook: "0–2.5s: Lowering slowly nose-to-ground upside down and pausing an inch off the floor. VO: 'Balancing on your hands is calm. Pressing your bodyweight back up is a negotiation.'",
+    vibeCue: "Unhurried tempo reps synced to a crisp 88 BPM boom-bap snare—zero rushed reps.",
+    shots: [
+      "Clean architectural framing (doorframe, clean wall, or open sky edge).",
+      "Baseline test of strict wall reps + elevated pike reps.",
+      "Chalk hands, state a simple 30-day rep target in one calm line."
+    ],
+    styleCue: "Dark fitted tank/tee with flannel overshirt hanging in soft background blur.",
+    inspoId: "v7"
+  },
+  {
+    id: "S-07",
+    pillar: "Skill Project",
+    pillarClass: "pill-skill",
+    mood: "Raw Foley",
+    title: "Two-Minute Dead Hang in Everyday Jeans (Rest Day Ritual)",
+    location: "Home / Rings",
+    effort: "Quick Fill-In (20m)",
+    brand: "Apparel & Outerwear",
+    skill: "Minimalist One-Take Cool",
+    hook: "0–2.5s: Walking past pull-up bar in jeans and a tee, casually reaching up to hang as a corner timer starts. VO: 'Two minutes of hanging still. Looks effortless until about ninety seconds.'",
+    vibeCue: "Doing an impressive grip test in casual everyday clothes without even changing into gym gear radiates 'always capable' movie-character cool.",
+    shots: [
+      "Chest-high wide shot with subtle speed-ramp through the middle minute.",
+      "Close-up at 1:35 of fingers fighting to stay closed.",
+      "Drop down smoothly at 2:00, grab keys, walk out the door."
+    ],
+    styleCue: "Dark straight-fit denim + heavyweight solid tee + boots.",
+    inspoId: "v2"
+  },
+  {
+    id: "S-08",
+    pillar: "Skill Project",
+    pillarClass: "pill-skill",
+    mood: "Misty Ambient",
+    title: "Two Wooden Rings & A Quiet Pine Tree at 7,000 Feet",
+    location: "Mountain Trail",
+    effort: "Anchor Story (60m)",
+    brand: "Apparel & Outerwear",
+    skill: "Scale & Environmental Contrast",
+    hook: "0–2.5s: Looping ring strap over a high branch with a massive misty valley behind you. VO: 'Brought my gym up the trail in a backpack.'",
+    vibeCue: "Pure escapism—every viewer stuck in city traffic watching wooden rings swing in pine mist will immediately wish they were there.",
+    shots: [
+      "Canvas rucksack hitting dirt -> pulling out wooden rings -> sharp metallic cam-buckle click.",
+      "Ultra-wide tripod frame: slow L-sit pull-ups and deep dips tiny against the mountain backdrop.",
+      "Pouring hot chai/coffee from a small thermos afterward on a rock."
+    ],
+    styleCue: "Rugged trail boots, utility trousers, rucksack, layered fleece/work jacket.",
+    inspoId: "v16"
+  },
+
+  // LANE 02: MOUNTAIN & CONDITIONING (7)
+  {
+    id: "M-01",
+    pillar: "Mountain & Conditioning",
+    pillarClass: "pill-mountain",
+    mood: "Misty Ambient",
+    title: "6:00 AM Mountain Road — Before the Hills Wake Up",
+    location: "Mountain Trail",
+    effort: "Workout Add-On (35m)",
+    brand: "Footwear & Activewear",
+    skill: "Static Wide Pass-By Shots",
+    hook: "0–2.5s: Wide tripod shot on a misty bend—you jogging smoothly through frame, cold breath trailing. VO: 'No headphones this morning. Didn't need them.'",
+    vibeCue: "Warm ambient tape pad at -20dB underneath crisp rhythmic footsteps and cold morning birdsong. Unhurried, meditative pace.",
+    shots: [
+      "Two 0.6s tactile cuts: zipping dark windbreaker to collarbone + double-knotting laces.",
+      "3 static wide tripod frames where the landscape takes 80% of the screen and you run cleanly through.",
+      "Final 3s: leaning on a guardrail watching morning sun hit the opposite ridge."
+    ],
+    styleCue: "Monochrome charcoal/olive cold-weather running layers + clean trail shoes.",
+    inspoId: "v8"
+  },
+  {
+    id: "M-02",
+    pillar: "Mountain & Conditioning",
+    pillarClass: "pill-mountain",
+    mood: "Vintage Guitar",
+    title: "Two Steep Kilometres Uphill — Slow Cadence, No Walking",
+    location: "Mountain Trail",
+    effort: "Workout Add-On (35m)",
+    brand: "Watches & Tech",
+    skill: "Rhythmic Pacing",
+    hook: "0–2.5s: Low-angle shot looking up a relentless hill road as you tap your watch start button. VO: 'One deal with myself on this climb: go as slow as you want, just don't walk.'",
+    vibeCue: "Steady driving indie bass/guitar groove matching your foot cadence—makes suffering up an incline look oddly hypnotic and smooth.",
+    shots: [
+      "1.5s crisp close-up tapping sports/field watch at the bottom.",
+      "Side-profile uphill stride showing relaxed shoulders and steady nasal/mouth breathing.",
+      "Crest the top, hands on head walking it off in golden sunlight."
+    ],
+    styleCue: "Quarter-zip thermal top + watch + understated running shorts/tights.",
+    inspoId: "v10"
+  },
+  {
+    id: "M-03",
+    pillar: "Mountain & Conditioning",
+    pillarClass: "pill-mountain",
+    mood: "Dusty Groove",
+    title: "Three Loose Rounds of Shadowboxing in Cold Air",
+    location: "Boxing",
+    effort: "Quick Fill-In (20m)",
+    brand: "Apparel & Outerwear",
+    skill: "60fps Flow & Loose Shoulders",
+    hook: "0–2.5s: Crisp jab-cross-slip in cold morning air with mountains behind you—loose wrists, relaxed face. Zero VO needed for first 4 seconds.",
+    vibeCue: "Think 90s boxing film warmup: boxy heavyweight hoodie, hand wraps, laid-back jazz-hop beat, smooth foot pivots instead of tense swinging.",
+    shots: [
+      "Close-up rolling cotton hand wraps—cut on the velcro snap.",
+      "Chest-high wide shot: moving in and out of shadowboxing range with light, springy footwork.",
+      "One dry closing line: 'Best ten-minute wakeup when running feels repetitive.'"
+    ],
+    styleCue: "Washed charcoal/grey heavyweight boxy hoodie + sweatpants + hand wraps.",
+    inspoId: "v12"
+  },
+  {
+    id: "M-04",
+    pillar: "Mountain & Conditioning",
+    pillarClass: "pill-mountain",
+    mood: "Raw Foley",
+    title: "Heavy Bag Rhythm — Timing Over Swinging Hard",
+    location: "Boxing",
+    effort: "Workout Add-On (35m)",
+    brand: "Footwear & Activewear",
+    skill: "Acoustic Rhythm Editing",
+    hook: "0–2.5s: Two sharp, echoing leather cracks on the heavy bag, instant step-back out of range. VO: 'Loud punches are easy. Staying balanced after throwing them is the real work.'",
+    vibeCue: "No music at all—let the heavy chain rattle, leather pop, shoe squeak/pivot, and calm breathing create an ASMR-like boxing trance.",
+    shots: [
+      "Biting glove strap tight (classic gritty 1.5s detail).",
+      "Low angle showing crisp 45-degree foot pivots synced with 1-2-3 combinations.",
+      "Unstrapping gloves slowly while sweat catches side-light."
+    ],
+    styleCue: "Dark muted tank/tee + boxing gloves + flat-soled vintage trainers.",
+    inspoId: "v11"
+  },
+  {
+    id: "M-05",
+    pillar: "Mountain & Conditioning",
+    pillarClass: "pill-mountain",
+    mood: "Vintage Guitar",
+    title: "Cold Air, Strong Sun — Five Minutes Before Hitting the Trail",
+    location: "Mountain Trail",
+    effort: "Quick Fill-In (20m)",
+    brand: "Grooming & Skincare",
+    skill: "Sunlit Match Cuts",
+    hook: "0–2.5s: Opening door into blindingly crisp mountain morning sun, slight squint. VO: 'Twelve degrees outside, UV like midsummer. Mountain mornings are deceptive.'",
+    vibeCue: "Breezy sunlit guitar groove + effortless self-care ritual that feels masculine and practical, never vain.",
+    shots: [
+      "Cold tap water splash -> 1.5s quick sunscreen rub by sunlit window (zero label flexing).",
+      "Last sip of black coffee -> match cut to trail shoes flying down stone steps.",
+      "Cruising an easy sunlit ridge road."
+    ],
+    styleCue: "Silent men's skincare/sunscreen audition + sunglasses/running cap.",
+    inspoId: "v3"
+  },
+  {
+    id: "M-06",
+    pillar: "Mountain & Conditioning",
+    pillarClass: "pill-mountain",
+    mood: "Misty Ambient",
+    title: "Running Straight Into Mountain Fog",
+    location: "Mountain Trail",
+    effort: "Quick Fill-In (20m)",
+    brand: "Apparel & Outerwear",
+    skill: "Moody -0.5 EV Exposure",
+    hook: "0–2.5s: Thick white fog swallowing pine trees 20 metres ahead; zipping shell jacket up calmly. VO: 'Waited for the fog to clear. Realised the fog was the best part.'",
+    vibeCue: "Moody cinema gold—underexpose by -0.5 EV so the grey mist looks rich like *Skyfall* in Scotland, paired with rain patter and warm synth.",
+    shots: [
+      "Wet tarmac/pine needles close-up as shoes splash through.",
+      "Wide static shot: you running away until the fog completely erases your silhouette.",
+      "Warm indoor cut at the end: wet jacket hung on hook + hot mug."
+    ],
+    styleCue: "Matte dark weatherproof shell jacket + trail shoes.",
+    inspoId: "v9"
+  },
+  {
+    id: "M-07",
+    pillar: "Mountain & Conditioning",
+    pillarClass: "pill-mountain",
+    mood: "Dusty Groove",
+    title: "Iron Indoors, Skill Outdoors — Why Both Matter",
+    location: "Mountain Trail",
+    effort: "Workout Add-On (35m)",
+    brand: "Footwear & Activewear",
+    skill: "Action Match Cuts",
+    hook: "0–2.5s: Seamless mid-pull match cut from dark gym pull-up bar -> wooden rings hanging under open mountain sky.",
+    vibeCue: "Crisp visual contrast set to a head-nodding instrumental beat—defines your hybrid mountain identity in 30 seconds.",
+    shots: [
+      "Match cut 1: Gym weighted pull-up -> Outdoor ring transition.",
+      "Match cut 2: Gym split squat -> Steep mountain trail stride.",
+      "Calm closing line: 'Build the engine indoors. Use it outside.'"
+    ],
+    styleCue: "Dark gym minimalist kit cutting cleanly into rugged outdoor layers.",
+    inspoId: "v3"
+  },
+
+  // LANE 03: ATHLETIC BODY — GYM (5)
+  {
+    id: "G-01",
+    pillar: "Athletic Body",
+    pillarClass: "pill-gym",
+    mood: "Dusty Groove",
+    title: "Quiet Heavy Pulls — Training Back for the Rings",
+    location: "Gym",
+    effort: "Workout Add-On (35m)",
+    brand: "Footwear & Activewear",
+    skill: "Dark Moody Gym Exposure (-0.7 EV)",
+    hook: "0–2.5s: Steel dip-belt chain clinking around waist in a quiet corner of the gym. VO: 'Every kilo added here makes bodyweight feel lighter outside.'",
+    vibeCue: "Anti-gym-bro energy: no screaming, no slamming weights, no phonk—just dark shadow lighting, iron clinks, and a smooth dusty beat.",
+    shots: [
+      "Drape overshirt over bench -> loop dip belt -> strict slow weighted pull-ups.",
+      "Top-down shadow angle on rows showing upper-back control.",
+      "Unclip belt calmly, pack bag, nod to camera—done."
+    ],
+    styleCue: "Canvas/denim overshirt worn into gym over dark fitted tee + structured duffel.",
+    inspoId: "v4"
+  },
+  {
+    id: "G-02",
+    pillar: "Athletic Body",
+    pillarClass: "pill-gym",
+    mood: "Dusty Groove",
+    title: "How My Week Fits Gym, Rings, Hills & Boxing Without Burning Out",
+    location: "Gym",
+    effort: "Workout Add-On (35m)",
+    brand: "Watches & Tech",
+    skill: "Minimalist Typography",
+    hook: "0–2.5s: Sliding 20kg plate onto barbell smoothly. VO: 'Try going all-out on four sports at once and you just end up mediocre at recovery.'",
+    vibeCue: "Tiny, clean white typewriter/sans-serif labels in the corner—feels like a thoughtfully designed magazine page, not a loud infographic.",
+    shots: [
+      "4 crisp 4-second chapters across your real week (Skill first, Heavy Pull/Push, Hill Legs, Trail/Bag).",
+      "1.5s earbud/watch check between sets.",
+      "Calm rule: 'Leave one rep in the tank so tomorrow's morning run still feels good.'"
+    ],
+    styleCue: "Earbuds + everyday watch + clean monochrome gym proportions.",
+    inspoId: "v4"
+  },
+  {
+    id: "G-03",
+    pillar: "Athletic Body",
+    pillarClass: "pill-gym",
+    mood: "Raw Foley",
+    title: "Unflashy Leg Work Built for Steep Mountain Roads",
+    location: "Gym",
+    effort: "Workout Add-On (35m)",
+    brand: "Footwear & Activewear",
+    skill: "3-Second Pause Tempo",
+    hook: "0–2.5s: Dead-still 3-second pause at the bottom of a deep squat or split squat. VO: 'Downhill trails humble ego lifters pretty fast.'",
+    vibeCue: "Pausing calmly at the hardest bottom inch of a lift looks 10x stronger and cooler than bouncing heavy weight.",
+    shots: [
+      "Floor-level shot of flat canvas shoes rooted to the mat.",
+      "Slow eccentric split squats, RDLs, and calf/tibialis strength.",
+      "3-second cut at the end: flying effortlessly down stone hill steps the next morning."
+    ],
+    styleCue: "Flat classic sneakers + ribbed crew socks + clean 5-inch dark shorts.",
+    inspoId: "v7"
+  },
+  {
+    id: "G-04",
+    pillar: "Athletic Body",
+    pillarClass: "pill-gym",
+    mood: "Dusty Groove",
+    title: "Overhead & Dip Strength — Building Shoulders That Actually Work",
+    location: "Gym",
+    effort: "Quick Fill-In (20m)",
+    brand: "Apparel & Outerwear",
+    skill: "Directional Overhead Light",
+    hook: "0–2.5s: Locking out a clean strict overhead press under a single gym spotlight. VO: 'Pressing heavy overhead changes how every calisthenics skill feels.'",
+    vibeCue: "Lock exposure at -0.7 EV under top light—sculpted shadows, unhurried rest between sets sipping water.",
+    shots: [
+      "Strict barbell/dumbbell overhead press + deep weighted parallel bar dips.",
+      "2-second linger sitting on bench catching breath with calm eyes.",
+      "Zip jacket up and step out into cool evening air."
+    ],
+    styleCue: "Charcoal/earth-tone fitted heavyweight tee + evening jacket exit.",
+    inspoId: "v7"
+  },
+  {
+    id: "G-05",
+    pillar: "Athletic Body",
+    pillarClass: "pill-gym",
+    mood: "Misty Ambient",
+    title: "Chasing Capability, Not a Random Scale Weight",
+    location: "Gym",
+    effort: "Quick Fill-In (20m)",
+    brand: "Nutrition & Protein",
+    skill: "Quiet Visual Essay",
+    hook: "0–2.5s: Empty gym or empty morning road, chalking hands slowly. VO: 'Stopped caring about chasing a random bodyweight number a while ago.'",
+    vibeCue: "Warm reflective ambient track—positions your entire philosophy: looking athletic as a side effect of what your body can *do*.",
+    shots: [
+      "Intercut 3 clean shots: weighted pull, outdoor rings, effortless hill run.",
+      "Post-session protein shake mixed calmly by kitchen window.",
+      "Leaves viewers wanting to rewrite their own training goals."
+    ],
+    styleCue: "Gym-to-street closing shot walking home in denim & boots.",
+    inspoId: "v3"
+  },
+
+  // LANE 04: FUEL & RECOVERY — 120G VEG PROTEIN (6)
+  {
+    id: "F-01",
+    pillar: "Fuel & Recovery",
+    pillarClass: "pill-fuel",
+    mood: "Dusty Groove",
+    title: "120g Vegetarian Protein — A Calm Day of Eating in the Hills",
+    location: "Kitchen",
+    effort: "Workout Add-On (35m)",
+    brand: "Nutrition & Protein",
+    skill: "Gawx-Style Kitchen Match Cuts",
+    hook: "0–2.5s: Cubes of paneer hitting a hot pan with a loud sizzle, steam catching window light. VO: 'How I hit 120 grams of protein as a vegetarian without turning food into math homework.'",
+    vibeCue: "Cook with rolled shirt sleeves, natural side-window light, crisp pan/knife audio, and a laid-back jazz-hop loop—like a cool flatmate cooking late lunch.",
+    shots: [
+      "4 rhythmic chapters: Oats + whey/seeds morning bowl -> Spiced seared paneer wrap -> Thick dahi + roasted chana -> Cozy dal + tofu/paneer dinner.",
+      "Tiny subtle corner counter (`32g -> 70g -> 92g -> 124g`).",
+      "Eat final plate leaning by open mountain window—linger 2 seconds."
+    ],
+    styleCue: "Rolled waffle-henley or oxford sleeves + watch visible in close-up prep shots.",
+    inspoId: "v2"
+  },
+  {
+    id: "F-02",
+    pillar: "Fuel & Recovery",
+    pillarClass: "pill-fuel",
+    mood: "Raw Foley",
+    title: "Post-Rings 12-Minute Skillet (~42g Veg Protein, One Pan)",
+    location: "Kitchen",
+    effort: "Quick Fill-In (20m)",
+    brand: "Nutrition & Protein",
+    skill: "Pure Kitchen ASMR Rhythm",
+    hook: "0–2.5s: Hands still faintly chalky from rings washing under tap, cutting straight to knife hitting wooden board. VO: 'Twelve minutes from last pull-up to eating.'",
+    vibeCue: "Almost zero music—knife rhythm, cumin/garlic crackle, pan toss, steel fork tap. Makes healthy vegetarian cooking look effortlessly masculine and skilled.",
+    shots: [
+      "Fast 0.8s cuts of chopping, searing 200g paneer/soya, tossing greens & spices.",
+      "Plating into a clean ceramic/steel bowl with zero fuss.",
+      "Stepping onto balcony/window ledge while steam rises into cold air."
+    ],
+    styleCue: "Textured crewneck or overshirt sleeves pushed up + clean kitchenware.",
+    inspoId: "v13"
+  },
+  {
+    id: "F-03",
+    pillar: "Fuel & Recovery",
+    pillarClass: "pill-fuel",
+    mood: "Vintage Guitar",
+    title: "Local Market Walk + Budget High-Protein Veg Staples",
+    location: "Kitchen",
+    effort: "Workout Add-On (35m)",
+    brand: "Nutrition & Protein",
+    skill: "Walk-to-Kitchen Storytelling",
+    hook: "0–2.5s: Walking up hill road carrying a canvas grocery bag in jacket & boots. VO: 'Five cheap vegetarian staples that quietly do 90% of my recovery.'",
+    vibeCue: "Starting outdoors on a town walk before cutting to the kitchen turns a 'budget macro video' into a slice-of-life short film.",
+    shots: [
+      "Unloading canvas tote on counter (paneer, soya chunks, dahi, chana/besan, oats).",
+      "Quick 2-dish prep showing how to make cheap staples actually taste restaurant-good.",
+      "Massive save-magnet for Indian college & young working audiences."
+    ],
+    styleCue: "Everyday mountain jacket, dark trousers, boots + canvas tote on the walk home.",
+    inspoId: "v14"
+  },
+  {
+    id: "F-04",
+    pillar: "Fuel & Recovery",
+    pillarClass: "pill-fuel",
+    mood: "Misty Ambient",
+    title: "5:45 AM Espresso & Toast vs. 9:00 AM Recovery Bowl",
+    location: "Kitchen",
+    effort: "Quick Fill-In (20m)",
+    brand: "Nutrition & Protein",
+    skill: "Cool Blue Dawn -> Warm Morning Light",
+    hook: "0–2.5s: Pouring dark coffee in dim blue pre-dawn kitchen light. VO: 'Light before the hills. Heavy after.'",
+    vibeCue: "Minimalist 2-part mood shift: quiet blue-toned solitude at dawn -> warm golden sunlight pouring into kitchen as you mix protein oats.",
+    shots: [
+      "Pre-run: black coffee + toast/banana eaten standing by the counter.",
+      "3-second bridge shot running across a sunlit mountain curve.",
+      "Post-run: thick high-protein whey/curd oats bowl topped with peanut butter."
+    ],
+    styleCue: "Prime organic fit for specialty coffee, peanut butter, oats, and protein D2C brands.",
+    inspoId: "v3"
+  },
+  {
+    id: "F-05",
+    pillar: "Fuel & Recovery",
+    pillarClass: "pill-fuel",
+    mood: "Dusty Groove",
+    title: "Why My Strength Stalled on a Veg Diet (Until I Fixed One Habit)",
+    location: "Kitchen",
+    effort: "Quick Fill-In (20m)",
+    brand: "Nutrition & Protein",
+    skill: "Conversational Honesty",
+    hook: "0–2.5s: Scooping protein/seeds into shaker while leaning calmly against counter. VO: 'Used to think eating clean home food meant I was getting enough protein. I wasn't even close.'",
+    vibeCue: "No lecturing or pointing fingers at camera—talk casually while actually making your afternoon snack.",
+    shots: [
+      "Show the exact gap (carb-heavy breakfasts leaving you 45g short by night).",
+      "Show the effortless 30g breakfast/snack fix you actually enjoy eating daily.",
+      "Sip, grab notebook/keys, get back to your day."
+    ],
+    styleCue: "Well-fitted muted olive/off-white heavyweight tee + watch.",
+    inspoId: "v14"
+  },
+  {
+    id: "F-06",
+    pillar: "Fuel & Recovery",
+    pillarClass: "pill-fuel",
+    mood: "Misty Ambient",
+    title: "9:30 PM Quiet Shutdown — Setting Tomorrow Up",
+    location: "Town / Room",
+    effort: "Quick Fill-In (20m)",
+    brand: "Grooming & Skincare",
+    skill: "Warm Tungsten Lamp Atmosphere",
+    hook: "0–2.5s: Clicking off bright room light so only one warm desk/bedside lamp glows. VO: 'Morning discipline mostly gets decided at 9:30 the night before.'",
+    vibeCue: "Ultra-chill late-night atmosphere: soft analog piano/synth, slow movements, warm amber lamp shadows.",
+    shots: [
+      "5 slow shoulder/thoracic stretches on the floor while music plays softly.",
+      "1.5s face wash / moisturizer at sink + laying tomorrow's running kit & shoes out cleanly.",
+      "Book open for ten minutes, lamp clicks to black."
+    ],
+    styleCue: "Relaxed loungewear/knit + neatly folded tomorrow outfit + subtle skincare cue.",
+    inspoId: "v2"
+  },
+
+  // LANE 05: THE LIFE AROUND IT — SUBTLE CHARACTER STYLE (6)
+  {
+    id: "L-01",
+    pillar: "The Life Around It",
+    pillarClass: "pill-life",
+    mood: "Vintage Guitar",
+    title: "A Quiet Saturday in the Mountains — Rings, Coffee & Town Walk",
+    location: "Town / Room",
+    effort: "Anchor Story (60m)",
+    brand: "Apparel & Outerwear",
+    skill: "Full-Day Character Pacing",
+    hook: "0–2.5s: Pulling curtains open to mountain light, boots sitting by the door. VO: 'Nothing dramatic on the schedule today. Those usually end up being my favourite ones.'",
+    vibeCue: "Pure 'cool character off-duty' energy: warm reverb guitar, unhurried cuts between morning rings, sizzling brunch, and walking down hill roads at dusk.",
+    shots: [
+      "Morning outdoor ring session in athletic uniform.",
+      "Midday transition: pulling on vintage/rugged jacket, dark trousers & boots to walk into town for coffee.",
+      "Golden-hour viewpoint pause—2-second linger watching clouds move across the valley."
+    ],
+    styleCue: "Natural 2-uniform arc with zero mirror selfies—viewers absorb your taste just watching you live.",
+    inspoId: "v3"
+  },
+  {
+    id: "L-02",
+    pillar: "The Life Around It",
+    pillarClass: "pill-life",
+    mood: "Vintage Guitar",
+    title: "Rest Day Walk for Black Coffee — Zero Gym Gear",
+    location: "Town / Room",
+    effort: "Quick Fill-In (20m)",
+    brand: "Apparel & Outerwear",
+    skill: "Gawx Chest-High Static Frames",
+    hook: "0–2.5s: Boots stepping onto stone road, collar turned up slightly against cool mountain wind. VO: 'Left the rings alone today. Went looking for decent coffee instead.'",
+    vibeCue: "28 seconds of pure visual groove—3 static tripod pass-bys + café cup steam + dry one-liner. Viewers will replay just for the jacket/boots silhouette and music.",
+    shots: [
+      "Tabletop grab: watch, keys, wallet picked up in one smooth motion.",
+      "Wide chest-high street/hill walk showing full trouser-to-jacket proportions.",
+      "Sitting outside with hot cup watching mountain town pass by."
+    ],
+    styleCue: "Signature everyday uniform (workwear/leather/canvas jacket + straight denim/trousers + boots). Top Wishlink comment magnet.",
+    inspoId: "v2"
+  },
+  {
+    id: "L-03",
+    pillar: "The Life Around It",
+    pillarClass: "pill-life",
+    mood: "Dusty Groove",
+    title: "Chalk on Hands at 6:00, Out the Door by 6:30",
+    location: "Town / Room",
+    effort: "Quick Fill-In (20m)",
+    brand: "Grooming & Skincare",
+    skill: "Rhythmic Beat-Synced Cuts",
+    hook: "0–2.5s: Dropping chalky gym bag on the floor -> crisp cut on snare hit to hot shower steam.",
+    vibeCue: "No talking needed at all—just a slick 90 BPM instrumental groove and 6 clean, tactile cuts from sweaty athlete to sharp evening silhouette.",
+    shots: [
+      "Gym bag drop -> shower steam on glass -> 1.5s two-spritz cologne / hair brush.",
+      "Buttoning crisp dark overshirt/knit + clasping watch on wrist.",
+      "Stepping out the door under warm streetlamp glow."
+    ],
+    styleCue: "Direct, effortless magnet for men's fragrance, grooming, watch, and eveningwear D2C brands.",
+    inspoId: "v15"
+  },
+  {
+    id: "L-04",
+    pillar: "The Life Around It",
+    pillarClass: "pill-life",
+    mood: "Misty Ambient",
+    title: "Three Quiet Things Living in the Hills Teaches You",
+    location: "Mountain Trail",
+    effort: "Workout Add-On (35m)",
+    brand: "Apparel & Outerwear",
+    skill: "Dry Visual Storytelling",
+    hook: "0–2.5s: Walking uphill at dusk carrying groceries, breath visible. VO: 'Living in the mountains isn't a movie montage. Mostly, every errand is leg day.'",
+    vibeCue: "Wry, grounded, observant humour paired with gorgeous dusk mountain light—makes city viewers fall in love with your setting.",
+    shots: [
+      "Observation 1: Weather changes its mind three times before lunch.",
+      "Observation 2: Quiet nights after 8 PM force you to get comfortable with your own company.",
+      "Observation 3: Stepping outside makes skipping a run feel silly."
+    ],
+    styleCue: "Layered flannel/jacket + dark denim + rugged boots in blue-hour dusk.",
+    inspoId: "v17"
+  },
+  {
+    id: "L-05",
+    pillar: "The Life Around It",
+    pillarClass: "pill-life",
+    mood: "Dusty Groove",
+    title: "Five Things I Use Every Day Until They Wear Out",
+    location: "Town / Room",
+    effort: "Quick Fill-In (20m)",
+    brand: "Watches & Tech",
+    skill: "Overhead Flat-Lay -> Action Cut",
+    hook: "0–2.5s: Overhead shot placing wooden rings, everyday watch, worn boots/trail runners, boxing wraps, and heavy jacket on dark wood. VO: 'I'd rather own five things I beat up daily than a closet full of stuff I baby.'",
+    vibeCue: "Anti-hype, buy-fewer-better-things attitude—ironically the exact energy heritage apparel, watch, and gear brands love sponsoring.",
+    shots: [
+      "Overhead shot of each item -> immediate 2s cut of it in real mountain/training action.",
+      "Highlight patina: chalk on wood rings, creases on boots, scratches on watch bezel.",
+      "Clean, unhurried loop back to the tabletop."
+    ],
+    styleCue: "Defines your signature 'character props' so viewers associate those exact items with you.",
+    inspoId: "v2"
+  },
+  {
+    id: "L-06",
+    pillar: "The Life Around It",
+    pillarClass: "pill-life",
+    mood: "Vintage Guitar",
+    title: "Ten Videos In — Honest Notes From Behind the Tripod",
+    location: "Town / Room",
+    effort: "Workout Add-On (35m)",
+    brand: "Watches & Tech",
+    skill: "Combining All 10 Filmmaking Skills",
+    hook: "0–2.5s: Setting the Infinix on the tripod outdoors, stepping back into frame without rushing. VO: 'Video ten. Still figuring plenty out, but the process is starting to click.'",
+    vibeCue: "Self-aware, chill reflection—never apologetic, just treating filmmaking as another craft alongside the rings.",
+    shots: [
+      "2-second side-by-side of Clip #1 vs. Clip #10 framing and colour.",
+      "2-second side-by-side of Day 1 ring attempt vs. now.",
+      "Sip coffee on terrace, set the tone for the next 10 videos."
+    ],
+    styleCue: "Smart-casual textured knit/overshirt in soft side-window or golden terrace light.",
+    inspoId: "v16"
+  }
+];
+
+const STORAGE_KEY = "wdw_roster_status_v2";
+const VIBE_CHK_KEY = "wdw_vibe_checks_v1";
+let memoryStore = {};
+let memoryChecks = [false, false, false, false, false, false];
+
+function loadStatuses() {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return memoryStore;
+}
+
+function saveStatuses(map) {
+  memoryStore = map;
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+  } catch (e) {}
+}
+
+let statusMap = loadStatuses();
+let onlyUpNext = false;
+let lastPickedId = null;
+
+const STATUS_ORDER = ["idea", "upnext", "filmed", "published"];
+const STATUS_LABELS = {
+  idea: "+ Queue Idea",
+  upnext: "📌 Up Next",
+  filmed: "🎬 Filmed",
+  published: "✓ Published"
+};
+
+function getVaultById(id) {
+  return VAULT.find(v => v.id === id) || VAULT[0];
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1900);
+}
+
+function copyText(url) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => {
+      showToast("Copied link: " + url);
+    }).catch(() => fallbackCopy(url));
+  } else {
+    fallbackCopy(url);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    showToast("Copied link to clipboard");
+  } catch (err) {
+    showToast("Select URL to copy manually");
+  }
+  document.body.removeChild(ta);
+}
+
+function updateStats() {
+  let upnext = 0, filmed = 0, published = 0;
+  IDEAS.forEach(item => {
+    const st = statusMap[item.id] || "idea";
+    if (st === "upnext") upnext++;
+    if (st === "filmed") filmed++;
+    if (st === "published") published++;
+  });
+  document.getElementById("statTotal").textContent = IDEAS.length;
+  document.getElementById("statUpNext").textContent = upnext;
+  document.getElementById("statFilmed").textContent = filmed;
+  document.getElementById("statPublished").textContent = published;
+}
+
+function cycleStatus(id) {
+  const curr = statusMap[id] || "idea";
+  const next = STATUS_ORDER[(STATUS_ORDER.indexOf(curr) + 1) % STATUS_ORDER.length];
+  statusMap[id] = next;
+  saveStatuses(statusMap);
+  updateStats();
+  renderCards();
+}
+
+function getFilteredIdeas() {
+  const pillar = document.getElementById("fPillar").value;
+  const location = document.getElementById("fLocation").value;
+  const mood = document.getElementById("fMood").value;
+  const effort = document.getElementById("fEffort").value;
+  const brand = document.getElementById("fBrand").value;
+  const q = document.getElementById("fSearch").value.trim().toLowerCase();
+
+  return IDEAS.filter(item => {
+    const st = statusMap[item.id] || "idea";
+    if (onlyUpNext && st !== "upnext") return false;
+    if (pillar !== "all" && item.pillar !== pillar) return false;
+    if (location !== "all" && item.location !== location) return false;
+    if (mood !== "all" && item.mood !== mood) return false;
+    if (effort !== "all" && item.effort !== effort) return false;
+    if (brand !== "all" && item.brand !== brand) return false;
+    if (q) {
+      const hay = [
+        item.id, item.title, item.pillar, item.location, item.mood,
+        item.hook, item.vibeCue, item.styleCue, item.skill, item.brand,
+        ...item.shots
+      ].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function buildCardHTML(item, isSpotlight) {
+  const st = statusMap[item.id] || "idea";
+  const ref = getVaultById(item.inspoId);
+  const shotsHtml = item.shots.map(s => `<li>${s}</li>`).join("");
+
+  return `
+    <article class="idea-card status-${st}" ${isSpotlight ? 'style="border:none; background:transparent; padding:0;"' : ""}>
+      <div class="card-top">
+        <div class="pill-row">
+          <span class="pill ${item.pillarClass}">${item.id} · ${item.pillar}</span>
+          <span class="pill pill-neutral">${item.location}</span>
+        </div>
+        <button class="status-btn ${st}" onclick="cycleStatus('${item.id}')">${STATUS_LABELS[st]}</button>
+      </div>
+
+      <h2 class="card-title">${item.title}</h2>
+
+      <div class="hook-box">
+        <div class="hook-label">0–3s Unhurried Hook</div>
+        <div>${item.hook}</div>
+      </div>
+
+      <div class="vibe-box">
+        <div class="vibe-label">🎧 Cool &amp; Chill Vibe Cue (${item.mood})</div>
+        <div>${item.vibeCue}</div>
+      </div>
+
+      <div>
+        <div class="detail-block" style="margin-bottom:5px;"><strong>3-Beat Shoot Plan:</strong></div>
+        <ul class="shots-list">${shotsHtml}</ul>
+      </div>
+
+      <div class="detail-block">
+        <strong>Subtle Character Style / Brand Cue:</strong> ${item.styleCue}
+      </div>
+
+      <div class="meta-tags">
+        <span class="mini-tag">⏱ ${item.effort}</span>
+        <span class="mini-tag">🎥 Craft: ${item.skill}</span>
+        <span class="mini-tag">💼 Pitch Lane: ${item.brand}</span>
+      </div>
+
+      <div class="inspo-box">
+        <div class="inspo-title">🎬 Reference: ${ref.creator} — "${ref.title}"</div>
+        <div class="inspo-why">${ref.steal}</div>
+        <div class="inspo-actions">
+          <a class="link-chip" href="${ref.url}" target="_blank" rel="noopener noreferrer">↗ Open Video</a>
+          <button class="link-chip" type="button" onclick="copyText('${ref.url}')">📋 Copy Link</button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderCards() {
+  const list = getFilteredIdeas();
+  const grid = document.getElementById("cardsGrid");
+  const countEl = document.getElementById("resultsCount");
+
+  countEl.textContent = `Showing ${list.length} of ${IDEAS.length} shoot blueprints${onlyUpNext ? ' (filtered to "Up Next" queue)' : ""}`;
+
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1; padding:36px; text-align:center; background:var(--bg-card); border:1px solid var(--border); border-radius:12px; color:var(--text-muted);">No ideas match these exact filters right now. Click <strong>Reset all filters</strong> to see all 32 blueprints.</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(item => buildCardHTML(item, false)).join("");
+}
+
+function renderVault() {
+  const grid = document.getElementById("vaultGrid");
+  grid.innerHTML = VAULT.map(v => `
+    <div class="vault-card">
+      <div class="vault-creator">${v.lane} · ${v.creator}</div>
+      <div class="card-title" style="font-size:16px;">${v.title}</div>
+      <div class="detail-block"><strong>What to study &amp; borrow:</strong> ${v.steal}</div>
+      <div class="vault-url">${v.url}</div>
+      <div class="inspo-actions" style="margin-top:auto; padding-top:6px;">
+        <a class="link-chip" href="${v.url}" target="_blank" rel="noopener noreferrer">↗ Watch Reference</a>
+        <button class="link-chip" type="button" onclick="copyText('${v.url}')">📋 Copy URL</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function pickRandomIdea() {
+  activateTab("roster");
+  let pool = getFilteredIdeas().filter(i => (statusMap[i.id] || "idea") !== "published");
+  if (!pool.length) pool = IDEAS;
+  if (pool.length > 1 && lastPickedId) {
+    pool = pool.filter(i => i.id !== lastPickedId);
+  }
+  const chosen = pool[Math.floor(Math.random() * pool.length)];
+  lastPickedId = chosen.id;
+  const box = document.getElementById("spotlightBox");
+  const content = document.getElementById("spotlightContent");
+  content.innerHTML = buildCardHTML(chosen, true);
+  box.classList.add("visible");
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function activateTab(tabName) {
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === tabName);
+  });
+  document.querySelectorAll(".tab-panel").forEach(p => {
+    p.classList.toggle("active", p.id === "tab-" + tabName);
+  });
+}
+
+// Vibe checklist logic
+function updateVibeScore() {
+  const boxes = Array.from(document.querySelectorAll(".vibe-chk"));
+  let count = 0;
+  boxes.forEach((chk, idx) => {
+    const parent = chk.closest(".check-item");
+    if (chk.checked) {
+      count++;
+      parent.classList.add("checked");
+    } else {
+      parent.classList.remove("checked");
+    }
+    memoryChecks[idx] = chk.checked;
+  });
+  try {
+    window.localStorage.setItem(VIBE_CHK_KEY, JSON.stringify(memoryChecks));
+  } catch (e) {}
+
+  const label = document.getElementById("vibeScoreText");
+  if (count === 6) {
+    label.textContent = "🔥 6 / 6 — Certified Effortlessly Cool & Ready to Post";
+    label.style.color = "var(--green)";
+  } else if (count >= 4) {
+    label.textContent = `✨ ${count} / 6 — Almost locked (tighten remaining ${6 - count})`;
+    label.style.color = "var(--accent)";
+  } else {
+    label.textContent = `Vibe Readiness: ${count} / 6 checked`;
+    label.style.color = "var(--text)";
+  }
+}
+
+function initVibeChecks() {
+  try {
+    const saved = window.localStorage.getItem(VIBE_CHK_KEY);
+    if (saved) memoryChecks = JSON.parse(saved);
+  } catch (e) {}
+  const boxes = Array.from(document.querySelectorAll(".vibe-chk"));
+  boxes.forEach((chk, idx) => {
+    chk.checked = !!memoryChecks[idx];
+    chk.addEventListener("change", updateVibeScore);
+  });
+  updateVibeScore();
+}
+
+// Event Listeners
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+});
+
+["fPillar", "fLocation", "fMood", "fEffort", "fBrand"].forEach(id => {
+  document.getElementById(id).addEventListener("change", renderCards);
+});
+document.getElementById("fSearch").addEventListener("input", renderCards);
+
+document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+  document.getElementById("fPillar").value = "all";
+  document.getElementById("fLocation").value = "all";
+  document.getElementById("fMood").value = "all";
+  document.getElementById("fEffort").value = "all";
+  document.getElementById("fBrand").value = "all";
+  document.getElementById("fSearch").value = "";
+  onlyUpNext = false;
+  document.getElementById("filterUpNextBtn").textContent = '📌 View "Up Next" Queue';
+  renderCards();
+});
+
+document.getElementById("filterUpNextBtn").addEventListener("click", () => {
+  activateTab("roster");
+  onlyUpNext = !onlyUpNext;
+  document.getElementById("filterUpNextBtn").textContent = onlyUpNext
+    ? "📋 Show All 32 Ideas"
+    : '📌 View "Up Next" Queue';
+  renderCards();
+});
+
+document.getElementById("openVibeCheckBtn").addEventListener("click", () => {
+  activateTab("vibe");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("resetVibeChk").addEventListener("click", () => {
+  document.querySelectorAll(".vibe-chk").forEach(c => { c.checked = false; });
+  updateVibeScore();
+});
+
+document.getElementById("pickRandomBtn").addEventListener("click", pickRandomIdea);
+document.getElementById("rerollBtn").addEventListener("click", pickRandomIdea);
+document.getElementById("closeSpotlightBtn").addEventListener("click", () => {
+  document.getElementById("spotlightBox").classList.remove("visible");
+});
+
+// Initialize
+updateStats();
+renderCards();
+renderVault();
+initVibeChecks();
+</script>
+</body>
+</html>
